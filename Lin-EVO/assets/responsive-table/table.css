@@ -1,0 +1,47 @@
+.rwd-table { position: relative; min-width: 0; max-width: 100%; }
+.rwd-table > .comparison-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+.rwd-table .comparison-table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: var(--table-min-width, 46rem);
+  background: white;
+}
+.rwd-table :is(th, td) {
+  padding: 1rem;
+  text-align: center;
+  vertical-align: middle;
+  border-bottom: var(--BorderSecondary, 1px solid #ddd);
+}
+.rwd-table thead th { background: var(--ColorPrimary, #333); color: var(--table-heading-color, white); }
+.rwd-table tbody th { background: var(--table-row-heading-bg, #f5f5f5); }
+.rwd-table td img { max-width: 100%; height: auto; object-fit: contain; }
+.rwd-table > .table-swipe-hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 60%);
+  pointer-events: none;
+}
+.rwd-table > .table-swipe-hint[hidden] { display: none; }
+.table-swipe-hint > span {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: white;
+  display: grid;
+  place-items: center;
+}
+.table-swipe-hint > span::before {
+  content: "";
+  width: 46px;
+  height: 46px;
+  background: url("table-swipe.svg") center / contain no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .table-swipe-hint > span::before { animation: table-hand-swipe 1.6s ease-in-out infinite; }
+}
+@keyframes table-hand-swipe {
+  0%, 100% { transform: translateX(-0.4rem); }
+  50% { transform: translateX(0.4rem); }
+}

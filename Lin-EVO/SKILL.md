@@ -55,6 +55,8 @@ Lin-EVO 共用工程規範來源為 https://github.com/world-yingcen/lin-skill �
 
 先依 [EVO 範本查核](references/evo-preflight.md) 判斷匯入方式。**採整站 HTML 匯入的案件**，切版前直接讀取本機 `evomni-html` 的版本與規範，在來源完成頁型、可編輯結構、欄位、共用區及資源安排，並於切版階段執行套件檢查；不等 Miffy-EVO 才重建。從第一版 HTML 起，逐區對照客戶要在哪裡、用什麼方式維護內容：例如隱私權政策內文、只能換圖文的固定卡片、可新增或刪除的卡片，以及由後台商品或文章帶入的內容。依當次 `evomni-html/references/spec.md` 選用對應標記，寫在實際要編輯的元素上。靜態校稿時逐項核對需求與 HTML，交接註明後台修改位置；實際編輯、儲存與發布留到整站匯入後驗證。工程師套件由人工更新，Lin-EVO 不複製規格或鎖版。以下舊平台專用條文與 references 若涉及搜尋、詢問車、選單、FAQ、表單、資料標記、匯入邊界或套件載入，僅適用原流程；整站 HTML 案件以本次讀取的工程師契約為準，其餘視覺、程式品質、SEO 與 RWD 規範照常適用。
 
+**橫向表格公版**：製作或校稿資料表、規格表與比較表時，沿用[表格結構與溢位手勢提示](references/html-css-rules.md#橫向表格公版)，逐張確認實際超寬才出現手勢提示。
+
 **分類側選單優先沿用系統範本**：遇到產品、文章等分類側選單，先讀 [evo266125 left_menu001](references/evo-left-menu-reference.md)，沿用已確認 HTML、class、data 與原生手機下拉操作，再依案件設計調整 CSS，不先自造側選單。Blog／專業知識等「側邊導覽＋文章列表」版型也必須使用此結構，包含只有所有／熱門／最新文章的單層導覽；搜尋與熱門關鍵字另列獨立區塊。這是使用者指定的優先結構，匯入契約衝突時列明差異，不默默換結構。
 
 **Blog 統一公版**：Blog／部落格／專業知識側欄＋文章列表優先沿用 [evo260865 Blog 公版](references/evo-blog-reference.md)，使用 left_menu001（含最新／熱門 bloglinks）、search001、hotkeywords001、bloglist001，再依設計改 CSS；不只做外觀相似的自訂結構。搜尋屬系統 search001，不套 contact-form；文章卡片不套一般 CTA 結構。
