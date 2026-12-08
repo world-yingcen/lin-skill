@@ -32,6 +32,12 @@
   display: grid;
   place-items: center;
 }
+@media (max-width: 650px) {
+  .rwd-table > .table-swipe-hint.is-tall > span {
+    align-self: start;
+    margin-block-start: 32px;
+  }
+}
 .table-swipe-hint > span::before {
   content: "";
   width: 46px;

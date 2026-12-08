@@ -8,6 +8,8 @@ document.querySelectorAll('.rwd-table').forEach(function (group) {
 
   function measure() {
     const overflows = scroller.clientWidth > 0 && scroller.scrollWidth > scroller.clientWidth + 1;
+    const isTall = overflows && table.getBoundingClientRect().height > window.innerHeight * 0.9;
+    hint.classList.toggle('is-tall', isTall);
     scroller.tabIndex = overflows ? 0 : -1;
     hint.hidden = dismissed || !overflows;
   }
@@ -25,9 +27,8 @@ document.querySelectorAll('.rwd-table').forEach(function (group) {
     const observer = new ResizeObserver(measure);
     observer.observe(scroller);
     observer.observe(table);
-  } else {
-    window.addEventListener('resize', measure);
   }
+  window.addEventListener('resize', measure);
   group.addEventListener('load', measure, true);
   if (document.fonts) document.fonts.ready.then(measure);
   measure();
